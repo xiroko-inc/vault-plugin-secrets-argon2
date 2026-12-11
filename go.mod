@@ -2,7 +2,8 @@ module github.com/xiroko-inc/vault-plugin-secrets-argon2
 
 // govulncheck gate: go1.27.2 fixed the reachable October 2026 stdlib vulns
 // (GO-2026-6599, -6600, -6603, -6605, -6607, -6617); go1.27.3 adds crypto/x509
-// security fixes. Check vuln.go.dev for the release that actually fixed an
+// security fixes; go1.27.5 fixes the reachable net/http vulns (GO-2026-7049,
+// -7051, -7052). Check vuln.go.dev for the release that actually fixed an
 // advisory; it is not always the one bumped to.
 //
 // KEEP THIS COMMENT ABOVE THE DIRECTIVE, NOT ON IT. Renovate's goVersionRegex
@@ -10,7 +11,7 @@ module github.com/xiroko-inc/vault-plugin-secrets-argon2
 // and this repo silently stops receiving Go toolchain updates — which is where
 // the stdlib patch level lives. That is exactly why this bump had to be made by
 // hand rather than arriving as a PR. See xiroko-inc/.github#25.
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/hashicorp/vault/api v1.23.0
